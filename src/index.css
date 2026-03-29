@@ -1,0 +1,132 @@
+@import url('https://fonts.googleapis.com/css2?family=Bungee&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 10% 6%;
+    --foreground: 60 20% 95%;
+
+    --card: 220 10% 10%;
+    --card-foreground: 60 20% 95%;
+
+    --popover: 220 10% 10%;
+    --popover-foreground: 60 20% 95%;
+
+    --primary: 60 100% 50%;
+    --primary-foreground: 0 0% 5%;
+
+    --secondary: 330 100% 60%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 220 10% 16%;
+    --muted-foreground: 220 10% 60%;
+
+    --accent: 174 100% 40%;
+    --accent-foreground: 0 0% 5%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 220 10% 20%;
+    --input: 220 10% 20%;
+    --ring: 60 100% 50%;
+
+    --radius: 0.75rem;
+
+    --neon-yellow: 60 100% 50%;
+    --hot-pink: 330 100% 60%;
+    --teal: 174 100% 40%;
+    --dark: 220 10% 6%;
+    --dark-card: 220 10% 10%;
+    --cream: 60 20% 95%;
+
+    --font-display: 'Bungee', cursive;
+    --font-body: 'Space Grotesk', sans-serif;
+
+    --sidebar-background: 220 10% 8%;
+    --sidebar-foreground: 60 20% 95%;
+    --sidebar-primary: 60 100% 50%;
+    --sidebar-primary-foreground: 0 0% 5%;
+    --sidebar-accent: 220 10% 16%;
+    --sidebar-accent-foreground: 60 20% 95%;
+    --sidebar-border: 220 10% 20%;
+    --sidebar-ring: 60 100% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-body);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+  }
+}
+
+@layer components {
+  .neon-glow {
+    text-shadow: 0 0 10px hsl(var(--neon-yellow) / 0.6), 0 0 40px hsl(var(--neon-yellow) / 0.3);
+  }
+
+  .pink-glow {
+    text-shadow: 0 0 10px hsl(var(--hot-pink) / 0.6), 0 0 40px hsl(var(--hot-pink) / 0.3);
+  }
+
+  .teal-glow {
+    box-shadow: 0 0 15px hsl(var(--teal) / 0.4), 0 0 45px hsl(var(--teal) / 0.15);
+  }
+
+  .graffiti-border {
+    border: 3px solid hsl(var(--neon-yellow));
+    box-shadow: 4px 4px 0px hsl(var(--hot-pink));
+  }
+
+  .street-card {
+    @apply bg-card rounded-lg overflow-hidden transition-all duration-300;
+    border: 2px solid hsl(var(--border));
+  }
+
+  .street-card:hover {
+    border-color: hsl(var(--neon-yellow));
+    transform: translateY(-4px) rotate(-0.5deg);
+    box-shadow: 6px 6px 0px hsl(var(--hot-pink));
+  }
+
+  .tag-badge {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold;
+  }
+
+  .spray-dot {
+    @apply absolute rounded-full opacity-20 pointer-events-none;
+  }
+}
+
+@layer utilities {
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+  }
+
+  .animate-wiggle {
+    animation: wiggle 0.5s ease-in-out;
+  }
+
+  @keyframes wiggle {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(-3deg); }
+    75% { transform: rotate(3deg); }
+  }
+}
